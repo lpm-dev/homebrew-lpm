@@ -17,6 +17,7 @@ class FormulaInventoryHarness
     def homepage(*); end
     def version(*); end
     def license(*); end
+    def depends_on(*); end
     def url(*); end
     def sha256(*); end
     def on_linux; end

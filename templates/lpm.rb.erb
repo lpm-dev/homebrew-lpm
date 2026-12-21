@@ -17,6 +17,8 @@ class Lpm < Formula
   license "MIT"
 
   on_macos do
+    depends_on macos: :sequoia
+
     if Hardware::CPU.arm?
       url <%= "#{release_base_url}/lpm-darwin-arm64.zip".dump %>, using: :nounzip
       sha256 "<%= sha_darwin_arm64 %>"
