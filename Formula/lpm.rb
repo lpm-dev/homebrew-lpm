@@ -17,7 +17,7 @@ class Lpm < Formula
   license "MIT"
 
   on_macos do
-    if Hardware::CPU.arm? || Hardware::CPU.in_rosetta2?
+    if Hardware::CPU.arm?
       url "https://github.com/lpm-dev/rust-client/releases/download/v0.90.0/lpm-darwin-arm64.zip", using: :nounzip
       sha256 "0796824c1e297c403b6af26836fe6a570302c45111366c0fd7dea604bf14af92"
     else
@@ -151,6 +151,17 @@ class Lpm < Formula
       bin.install binary => "lpm"
       bin.install_symlink "lpm" => "lpx"
     end
+  end
+
+  def caveats
+    return unless OS.mac?
+    return unless Hardware::CPU.in_rosetta2?
+
+    <<~EOS
+      LPM installed the Intel (x64) build because this Homebrew installation is running under Rosetta 2.
+      macOS 28 removes Rosetta 2 support for Intel binaries.
+      Switch to native Apple Silicon Homebrew (/opt/homebrew) and an Apple Silicon Node.js build, then reinstall LPM.
+    EOS
   end
 
   test do

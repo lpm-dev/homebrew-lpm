@@ -62,6 +62,10 @@ module ArmInventoryHardware
     def self.arm?
       true
     end
+
+    def self.in_rosetta2?
+      false
+    end
   end
 end
 
