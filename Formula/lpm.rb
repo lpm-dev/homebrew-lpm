@@ -153,6 +153,17 @@ class Lpm < Formula
     end
   end
 
+  def caveats
+    return unless OS.mac?
+    return unless Hardware::CPU.in_rosetta2?
+
+    <<~EOS
+      LPM installed the Intel (x64) build because this Homebrew installation is running under Rosetta 2.
+      macOS 28 removes Rosetta 2 support for Intel binaries.
+      Switch to native Apple Silicon Homebrew (/opt/homebrew) and an Apple Silicon Node.js build, then reinstall LPM.
+    EOS
+  end
+
   test do
     if OS.mac?
       system "/usr/bin/codesign", "--verify", "--strict", "--verbose=4", "-R", CODE_REQUIREMENT,
