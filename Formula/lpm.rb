@@ -17,7 +17,7 @@ class Lpm < Formula
   license "MIT"
 
   on_macos do
-    if Hardware::CPU.arm?
+    if Hardware::CPU.arm? || Hardware::CPU.in_rosetta2?
       url "https://github.com/lpm-dev/rust-client/releases/download/v0.90.0/lpm-darwin-arm64.zip", using: :nounzip
       sha256 "0796824c1e297c403b6af26836fe6a570302c45111366c0fd7dea604bf14af92"
     else
