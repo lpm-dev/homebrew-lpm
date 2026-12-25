@@ -13,26 +13,28 @@ class Lpm < Formula
 
   desc "Fast package manager for lpm.dev — written in Rust"
   homepage "https://lpm.dev"
-  version "0.90.0"
+  version "0.91.0"
   license "MIT"
 
   on_macos do
+    depends_on macos: :sequoia
+
     if Hardware::CPU.arm?
-      url "https://github.com/lpm-dev/rust-client/releases/download/v0.90.0/lpm-darwin-arm64.zip", using: :nounzip
-      sha256 "0796824c1e297c403b6af26836fe6a570302c45111366c0fd7dea604bf14af92"
+      url "https://github.com/lpm-dev/rust-client/releases/download/v0.91.0/lpm-darwin-arm64.zip", using: :nounzip
+      sha256 "99d76f05871f64d7484bb117f4b6e98ad0f1ee30e4b817f9576eabe62d5c4313"
     else
-      url "https://github.com/lpm-dev/rust-client/releases/download/v0.90.0/lpm-darwin-x64.zip", using: :nounzip
-      sha256 "5a9ba1c386da702079cccbe4f3b6f6030858df592349d13abd5bf97289b54c58"
+      url "https://github.com/lpm-dev/rust-client/releases/download/v0.91.0/lpm-darwin-x64.zip", using: :nounzip
+      sha256 "e5369eaff2e8ed31c566b0c0a2502cadfc1dcfcc0e3906ab63432450844a8db4"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/lpm-dev/rust-client/releases/download/v0.90.0/lpm-linux-arm64"
-      sha256 "bde7f187994d84b5457a769b55a1e03e561566f50febae6fe3fd5f9a58d0de6d"
+      url "https://github.com/lpm-dev/rust-client/releases/download/v0.91.0/lpm-linux-arm64"
+      sha256 "a42fe02b72dcc0acc702946fdca174a2128c5b2a2c80f2025da0bdf73d800485"
     else
-      url "https://github.com/lpm-dev/rust-client/releases/download/v0.90.0/lpm-linux-x64"
-      sha256 "cde470fa413630d2cd471d75d7731849cb9ccc27e172d18a252987bcedb3b223"
+      url "https://github.com/lpm-dev/rust-client/releases/download/v0.91.0/lpm-linux-x64"
+      sha256 "916dcdac8f7cc0a2bbc61eca9342c7bbbb7dbfa34d4461400d365d5878ce01b0"
     end
   end
 
