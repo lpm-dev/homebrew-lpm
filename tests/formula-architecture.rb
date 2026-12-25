@@ -10,6 +10,7 @@ def evaluate_macos_formula(path, arm:, rosetta:)
     define_singleton_method(:homepage) { |*| }
     define_singleton_method(:version) { |*| }
     define_singleton_method(:license) { |*| }
+    define_singleton_method(:depends_on) { |*, **| }
     define_singleton_method(:on_linux) { |&_block| }
     define_singleton_method(:test) { |&_block| }
     define_singleton_method(:url) { |value, **_kwargs| selected_url = value }
